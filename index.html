@@ -91,9 +91,9 @@ dialog>div{padding:20px}dialog h2{margin-bottom:14px}
 <main class="wrap" id="view"><p class="mut">Đang tải dữ liệu…</p></main>
 <dialog id="dlg"><div></div></dialog><div id="toast" role="status" hidden></div>
 <script>
-/* QuyPickleball v1.4 – Developed by nx.thanh */
-{
-const APPNAME='QuyPickleball',APPVER='1.4',APPDATE='01/01/2027';
+/* QuyPickleball v1.5 – Developed by nx.thanh */
+(()=>{ /* bọc kín để tên hàm (open...) không đè lên hàm của trình duyệt */
+const APPNAME='QuyPickleball',APPVER='1.5',APPDATE='01/01/2027';
 /*FB*/
 /* ===== CẤU HÌNH FIREBASE: điền 2 dòng dưới để dùng chung online. Để trống = chỉ lưu trên máy này. ===== */
 const FIREBASE={databaseURL:'https://club-pickleball-vk-default-rtdb.asia-southeast1.firebasedatabase.app',apiKey:'AIzaSyAak8_lDLZ0LWcDzn_N-T0bBbWI6yxLYQM',authDomain:'club-pickleball-vk.firebaseapp.com'};
@@ -437,5 +437,5 @@ const start=d=>{if(d?.U)U={...U,...d.U};render();if(d?.dl){const go=()=>{if(!rea
 window.claude?.hot?.snapshot?.(()=>({U,dl:dl&&!['login','restore','role','migrate'].includes(dl[0])?[dl,[...document.querySelectorAll('#dlg input[id]:not([type=file]):not([type=password]),#dlg select')].map(e=>[e.id,e.type==='checkbox'?e.checked:e.value])]:null}));
 window.claude?.hot?.ready?claude.hot.ready(start):start(window.claude?.hot?.data);
 const boot=window.claude?.use?Claude:/*FB*/FIREBASE.databaseURL?Fire:/*/FB*/Local;boot().catch(e=>note('Không khởi động được dữ liệu: '+(e.message||e.code||e)));
-}
+})();
 </script></body></html>
